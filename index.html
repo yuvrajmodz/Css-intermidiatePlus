@@ -1,0 +1,205 @@
+<!DOCTYPE html> <!-- Declares an HTML5 document -->
+<html lang="en"> <!-- Defines the document language -->
+<head> <!-- Starts the head section -->
+    <meta charset="UTF-8"> <!-- Defines character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Supports responsive layouts -->
+    <title>CSS Intermediate Plus</title> <!-- Sets the browser tab title -->
+    <style> /* Starts internal CSS */
+        * { /* Selects all HTML elements */
+            margin: 0; /* Removes default outer spacing */
+            padding: 0; /* Removes default inner spacing */
+            box-sizing: border-box; /* Includes borders and padding in dimensions */
+        } /* Ends universal styling */
+        html { /* Selects the root element */
+            scroll-behavior: smooth; /* Enables smooth anchor scrolling */
+            scroll-padding-top: 100px; /* Leaves space for the sticky header */
+        } /* Ends root styling */
+        body { /* Selects the webpage body */
+            font-family: Arial, sans-serif; /* Defines the default font */
+            background-color: #f1f5f9; /* Sets the webpage background */
+            color: #1e293b; /* Defines the default text color */
+            line-height: 1.6; /* Improves text readability */
+        } /* Ends body styling */
+        header { /* Selects the website header */
+            display: flex; /* Enables Flexbox layout */
+            justify-content: space-between; /* Distributes available horizontal space */
+            align-items: center; /* Aligns items vertically */
+            background: #0f172a; /* Sets a dark background */
+            color: white; /* Sets white text */
+            padding: 18px 5%; /* Adds responsive horizontal spacing */
+            position: sticky; /* Keeps the header visible while scrolling */
+            top: 0; /* Sticks the header to the top */
+            z-index: 10; /* Places the header above other content */
+        } /* Ends header styling */
+        nav { /* Selects the navigation container */
+            display: flex; /* Arranges navigation links horizontally */
+            gap: 20px; /* Adds spacing between flex items */
+            flex-wrap: wrap; /* Allows links to wrap onto another line */
+        } /* Ends navigation styling */
+        nav a { /* Selects links inside navigation */
+            color: white; /* Sets the link color */
+            text-decoration: none; /* Removes default underlines */
+            transition: color 0.3s ease; /* Smoothly changes the text color */
+        } /* Ends navigation link styling */
+        nav a:hover { color: #38bdf8; } /* Changes link color on hover */
+        main { /* Selects the main content area */
+            width: 90%; /* Uses ninety percent of available width */
+            max-width: 1100px; /* Limits the maximum content width */
+            margin: 30px auto; /* Centers the main container */
+        } /* Ends main styling */
+        section { /* Selects all content sections */
+            background: white; /* Sets a white background */
+            padding: 25px; /* Adds inner spacing */
+            margin-bottom: 25px; /* Separates individual sections */
+            border-radius: 15px; /* Rounds section corners */
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08); /* Creates a transparent shadow */
+        } /* Ends section styling */
+        h2 { margin-bottom: 15px; color: #1d4ed8; } /* Styles section headings */
+        figure { text-align: center; margin-top: 20px; } /* Centers figure content */
+        figure img { /* Selects images inside figures */
+            width: 100%; /* Fills the available container width */
+            height: 280px; /* Sets a fixed image height */
+            object-fit: cover; /* Crops the image without stretching */
+            border-radius: 12px; /* Rounds image corners */
+        } /* Ends image styling */
+        figcaption { color: gray; font-size: 14px; } /* Styles image captions */
+        .course-container { /* Selects the course layout container */
+            display: flex; /* Enables Flexbox for course cards */
+            gap: 20px; /* Adds spacing between cards */
+            flex-wrap: wrap; /* Moves cards to new lines when needed */
+        } /* Ends course container styling */
+        article { /* Selects individual course articles */
+            flex: 1 1 250px; /* Allows cards to grow, shrink and wrap */
+            padding: 20px; /* Adds internal card spacing */
+            background: #eff6ff; /* Sets a light blue background */
+            border-radius: 12px; /* Creates rounded card corners */
+            transition: transform 0.3s ease; /* Smoothly animates transformations */
+        } /* Ends article styling */
+        article:hover { transform: translateY(-5px); } /* Moves the card upward on hover */
+        article h3 { color: #1e40af; } /* Styles headings inside articles */
+        aside { /* Selects additional information */
+            margin-top: 20px; /* Adds spacing above the information */
+            padding: 15px; /* Adds inner spacing */
+            border-left: 5px solid orange; /* Highlights the left border */
+            background: #fff7ed; /* Adds a light orange background */
+        } /* Ends aside styling */
+        fieldset { /* Selects grouped form controls */
+            border: 1px solid #cbd5e1; /* Creates a light border */
+            border-radius: 10px; /* Rounds fieldset corners */
+            padding: 20px; /* Adds inner spacing */
+            margin-bottom: 20px; /* Separates form groups */
+            min-width: 0; /* Prevents unwanted horizontal overflow */
+        } /* Ends fieldset styling */
+        legend { font-weight: bold; padding: 0 10px; } /* Styles fieldset titles */
+        label { display: block; margin-top: 10px; } /* Places labels on separate lines */
+        input, select { /* Groups input fields and dropdowns */
+            width: 100%; /* Fills the available form width */
+            padding: 12px; /* Adds input spacing */
+            margin: 6px 0; /* Adds vertical spacing */
+            border: 1px solid #94a3b8; /* Creates input borders */
+            border-radius: 6px; /* Rounds input corners */
+            font-size: 16px; /* Sets the input text size */
+        } /* Ends input styling */
+        input:focus, select:focus { outline: 2px solid #2563eb; } /* Highlights focused controls */
+        input:disabled { background: #e2e8f0; cursor: not-allowed; } /* Styles disabled inputs */
+        input[readonly] { background: #f1f5f9; } /* Styles read-only inputs */
+        input[type="checkbox"] { width: auto; } /* Restores natural checkbox width */
+        input[type="color"] { height: 50px; } /* Increases color picker height */
+        input[type="range"] { accent-color: #2563eb; } /* Changes the slider accent color */
+        button { /* Selects all buttons */
+            background: #2563eb; /* Sets the button background */
+            color: white; /* Sets the button text color */
+            padding: 12px 24px; /* Adds button spacing */
+            border: none; /* Removes default borders */
+            border-radius: 8px; /* Rounds button corners */
+            cursor: pointer; /* Displays a clickable cursor */
+            transition: background-color 0.3s; /* Smoothly changes background color */
+        } /* Ends button styling */
+        button:hover { background-color: #1e40af; } /* Darkens the button on hover */
+        button[type="reset"] { background-color: #dc2626; } /* Styles the reset button */
+        footer { background: #0f172a; color: white; padding: 25px; text-align: center; } /* Styles the footer */
+        footer a { color: #38bdf8; } /* Changes footer link colors */
+        @media (max-width: 600px) { /* Applies styles to smaller screens */
+            header { flex-direction: column; gap: 10px; position: static; } /* Stacks header items vertically */
+            header h1 { font-size: 22px; } /* Reduces mobile heading size */
+            nav { justify-content: center; gap: 12px; } /* Centers mobile navigation links */
+            section { padding: 15px; } /* Reduces section spacing */
+            .course-container { flex-direction: column; } /* Stacks course cards vertically */
+            article { flex-basis: auto; } /* Restores natural card height */
+            button { width: 100%; margin-top: 10px; } /* Creates full-width mobile buttons */
+        } /* Ends the media query */
+    </style> <!-- Ends internal CSS -->
+</head> <!-- Ends the head section -->
+<body> <!-- Starts visible webpage content -->
+    <header id="top"> <!-- Creates the sticky Flexbox header -->
+        <h1>Fable Technologies</h1> <!-- Displays the website name -->
+        <nav> <!-- Creates responsive navigation -->
+            <a href="#home">Home</a><a href="#courses">Courses</a> <!-- Creates navigation links -->
+            <a href="#registration">Registration</a><a href="#contact">Contact</a> <!-- Adds remaining links -->
+        </nav> <!-- Ends navigation -->
+    </header> <!-- Ends the website header -->
+    <main> <!-- Starts the centered main container -->
+        <section id="home"> <!-- Creates the introduction section -->
+            <h2>Welcome to Our Platform</h2> <!-- Displays the welcome heading -->
+            <p>Explore our professional programming courses.</p> <!-- Describes the platform -->
+            <figure> <!-- Groups an image and caption -->
+                <img src="https://picsum.photos/900/400" alt="Sample photograph"> <!-- Demonstrates responsive image sizing -->
+                <figcaption>A sample photograph from Picsum.</figcaption> <!-- Displays the image caption -->
+            </figure> <!-- Ends the figure -->
+        </section> <!-- Ends the home section -->
+        <section id="courses"> <!-- Creates the courses section -->
+            <h2>Our Latest Courses</h2> <!-- Displays the courses heading -->
+            <div class="course-container"> <!-- Creates a Flexbox card layout -->
+                <article> <!-- Creates the first interactive course card -->
+                    <h3>HTML Development</h3> <!-- Displays the course name -->
+                    <p>Learn modern website structures.</p><p>Duration: <strong>15 Days</strong></p> <!-- Displays course details -->
+                    <p>Starting Date: <time datetime="2027-01-10">10 January 2027</time></p> <!-- Displays the course date -->
+                </article> <!-- Ends the first card -->
+                <article> <!-- Creates the second interactive course card -->
+                    <h3>CSS Development</h3> <!-- Displays another course name -->
+                    <p>Learn beautiful website designing.</p><p>Duration: <strong>20 Days</strong></p> <!-- Displays course details -->
+                    <p>Starting Date: <time datetime="2027-02-01">1 February 2027</time></p> <!-- Displays the course date -->
+                </article> <!-- Ends the second card -->
+            </div> <!-- Ends the Flexbox container -->
+            <aside><h3>Learning Tip</h3><p>Practice coding for one hour daily.</p></aside> <!-- Displays highlighted advice -->
+        </section> <!-- Ends the courses section -->
+        <section id="registration"> <!-- Creates the registration section -->
+            <h2>Student Registration</h2> <!-- Displays the form heading -->
+            <form action="/register" method="post" enctype="multipart/form-data"> <!-- Requires a registration backend -->
+                <fieldset> <!-- Groups personal information -->
+                    <legend>Personal Information</legend> <!-- Displays the group title -->
+                    <label>Full Name:<input type="text" name="fullname" minlength="3" maxlength="50" required></label> <!-- Creates a name field -->
+                    <label>Email:<input type="email" name="email" autocomplete="email" required></label> <!-- Creates an email field -->
+                    <label>Phone:<input type="tel" name="phone" pattern="[0-9]{10}" required></label> <!-- Requires ten digits -->
+                    <label>Country:<input type="text" name="country" value="India" readonly></label> <!-- Demonstrates read-only styling -->
+                    <label>Student ID:<input type="text" value="Not Assigned" disabled></label> <!-- Demonstrates disabled styling -->
+                    <label>Upload Photo:<input type="file" name="photo" accept="image/*"></label> <!-- Creates an image selector -->
+                </fieldset> <!-- Ends personal information -->
+                <fieldset> <!-- Groups course information -->
+                    <legend>Course Information</legend> <!-- Displays the group heading -->
+                    <label for="course">Choose Course:</label> <!-- Labels the dropdown -->
+                    <select id="course" name="course" required> <!-- Creates a styled dropdown -->
+                        <option value="" selected disabled>Select Course</option> <!-- Creates the default placeholder -->
+                        <optgroup label="Frontend"><option>HTML</option><option>CSS</option><option>JavaScript</option></optgroup> <!-- Groups frontend courses -->
+                        <optgroup label="Backend"><option>Rust</option><option>Python</option><option>PHP</option></optgroup> <!-- Groups backend courses -->
+                    </select> <!-- Ends the dropdown -->
+                    <label>City:<input type="text" name="city" list="cities"></label> <!-- Connects city suggestions -->
+                    <datalist id="cities"><option value="Jaipur"><option value="Bikaner"><option value="Sardarshahar"></datalist> <!-- Provides city suggestions -->
+                    <label>Skill Level:<input type="range" name="skill" min="1" max="10" value="5"></label> <!-- Demonstrates slider styling -->
+                    <label>Favorite Color:<input type="color" name="color"></label> <!-- Displays a styled color picker -->
+                    <label>Class Time:<input type="time" name="timing"></label> <!-- Displays a time picker -->
+                </fieldset> <!-- Ends course information -->
+                <label><input type="checkbox" name="terms" required> I accept the Terms and Conditions.</label> <!-- Creates an agreement checkbox -->
+                <button type="submit">Submit Application</button> <!-- Creates an interactive submit button -->
+                <button type="reset">Reset Application</button> <!-- Creates a red reset button -->
+            </form> <!-- Ends the registration form -->
+        </section> <!-- Ends the registration section -->
+    </main> <!-- Ends the main content -->
+    <footer id="contact"> <!-- Creates the styled footer -->
+        <h2>Contact Information</h2> <!-- Displays the footer heading -->
+        <address>Fable Technologies<br>Rajasthan, India<br><a href="mailto:info@example.com">Email Us</a></address> <!-- Displays contact details -->
+        <p>&copy; 2026 Fable Technologies</p> <!-- Displays copyright information -->
+        <a href="#top">Back to Top</a> <!-- Demonstrates smooth scrolling -->
+    </footer> <!-- Ends the footer -->
+</body> <!-- Ends the visible webpage content -->
+</html> <!-- Ends the HTML document -->
